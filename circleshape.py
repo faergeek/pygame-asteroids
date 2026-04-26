@@ -1,3 +1,5 @@
+from typing import Self
+
 import pygame
 
 
@@ -21,3 +23,6 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float):
         # must override
         pass
+
+    def collides_with(self, other: Self):
+        return self.position.distance_to(other.position) < self.radius + other.radius
